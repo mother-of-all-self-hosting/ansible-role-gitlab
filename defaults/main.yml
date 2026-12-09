@@ -32,6 +32,8 @@ gitlab_data_path: "{{ gitlab_base_path }}/data"
 # renovate: datasource=docker depName=gitlab/gitlab-ce versioning=semver
 gitlab_version: 19.6.3
 
+gitlab_architecture: amd64
+
 # The GitLab edition to install.
 # Valid values: ce (Community Edition), ee (Enterprise Edition)
 #
