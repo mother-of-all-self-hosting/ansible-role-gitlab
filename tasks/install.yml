@@ -232,6 +232,9 @@
     mode: "0644"
   register: gitlab_systemd_service_result
 
+- name: Determine whether GitLab container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 # GitLab only applies changes to `gitlab.rb` when it's reconfigured, which its container does on every start.
 - name: Determine whether GitLab needs a restart
   ansible.builtin.set_fact:
@@ -244,4 +247,5 @@
         or gitlab_network_creation_result_ansible_module.changed | default(false)
         or gitlab_network_creation_result_command.changed | default(false)
         or gitlab_systemd_service_result.changed | default(false)
+        or gitlab_container_stale | bool
       }}
