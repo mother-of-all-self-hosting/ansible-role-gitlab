@@ -49,6 +49,10 @@ Currently these testing scenarios are available:
 
 Uses the role's defaults: the Postgres and Redis servers bundled in the GitLab container image.
 
+### `default-stale-container`
+
+Tests that GitLab is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ### `postgres`
 
 Uses an external Postgres server (via a Unix socket), installed with [ansible-role-postgres](https://github.com/mother-of-all-self-hosting/ansible-role-postgres).

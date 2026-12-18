@@ -85,6 +85,7 @@ The Molecule scenarios check that the output of `gitlab-rake gitlab:background_m
 
   ```sh
   molecule test --scenario-name default
+  molecule test --scenario-name default-stale-container
   molecule test --scenario-name postgres
   molecule test --scenario-name postgres-valkey
   ```
