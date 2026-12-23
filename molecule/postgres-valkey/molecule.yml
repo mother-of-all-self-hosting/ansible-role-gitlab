@@ -83,6 +83,7 @@ provisioner:
         postgres_uid: 1000
         postgres_gid: 1000
         postgres_connection_password: postgres_password
+        postgres_allowed_versions_custom: [18] # GitLab does not support Postgres v19 yet. See docs/configuring-gitlab.md.
         postgres_container_unix_socket_enabled: true
         # GitLab requires the `amcheck` extension, which only a superuser may create. See docs/configuring-gitlab.md.
         postgres_managed_databases:

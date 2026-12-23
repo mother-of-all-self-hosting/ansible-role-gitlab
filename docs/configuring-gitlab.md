@@ -89,14 +89,20 @@ The username and password must not contain `#{`, `#$` or `#@`, which GitLab cann
 
 #### Matching the Postgres version
 
-GitLab's [backup tool](#backing-up-gitlab) uses the `pg_dump` client bundled in the container image, which cannot dump a server of a newer major version. `gitlab_database_postgres_version` selects the client matching your server, and defaults to `18` (what ansible-role-postgres installs). If your server runs another major version, set it accordingly:
+GitLab's [backup tool](#backing-up-gitlab) uses the `pg_dump` client bundled in the container image, which cannot dump a server of a newer major version. `gitlab_database_postgres_version` selects the client matching your server, and defaults to `18`. If your server runs another major version, set it accordingly:
 
 ```yaml
 gitlab_database_postgres_version: 17
 ```
 
->[!NOTE]
-> At the time of writing, GitLab 19 [officially supports](https://docs.gitlab.com/install/requirements/#postgresql) Postgres 17 only. The role is tested with Postgres 18, which GitLab works with, but which is outside that range.
+>[!WARNING]
+> GitLab 19 [supports](https://docs.gitlab.com/install/requirements/#postgresql) Postgres 17 and 18 only. With Postgres 19, `gitlab-backup` fails to dump the database, and setting `gitlab_database_postgres_version` to `19` does not help, as the container image does not bundle that client.
+
+ansible-role-postgres installs Postgres 19 by default. To have it install (and upgrade to) Postgres 18 at most, add the following configuration to your `vars.yml` file:
+
+```yaml
+postgres_allowed_versions_custom: [17, 18]
+```
 
 #### Creating the extensions GitLab requires
 
