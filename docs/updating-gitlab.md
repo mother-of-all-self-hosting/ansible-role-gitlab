@@ -56,8 +56,9 @@ Compare the following pages against the role and its documentation:
 
 - The [supported Postgres versions](https://docs.gitlab.com/install/requirements/#postgresql) and the [Postgres versions bundled](https://docs.gitlab.com/administration/package_information/postgresql_versions/) in the container image:
   - the "Matching the Postgres version" section of [`docs/configuring-gitlab.md`](configuring-gitlab.md)
-  - `gitlab_database_postgres_version` in [`defaults/main.yml`](../defaults/main.yml). It needs to match the Postgres version ansible-role-postgres installs, and that version needs to be bundled in the image, or backups fail.
-  - the version of ansible-role-postgres in `molecule/*/requirements.yml`
+  - `gitlab_database_postgres_version` in [`defaults/main.yml`](../defaults/main.yml). It needs to be a version which GitLab supports and which is bundled in the image, or backups fail.
+  - `gitlab_supported_postgres_versions` in [`defaults/main.yml`](../defaults/main.yml), which the MASH playbook uses to hold back its Postgres server
+  - `postgres_allowed_versions_custom` in `molecule/*/molecule.yml`, which needs to be the same version as `gitlab_database_postgres_version`
 - The [required Postgres extensions](https://docs.gitlab.com/install/requirements/#extensions) and the [settings required for an external Postgres server](https://docs.gitlab.com/administration/postgresql/tune/#required-settings-for-external-instances): the "Using an external Postgres server" section of [`docs/configuring-gitlab.md`](configuring-gitlab.md). An extension which only a superuser may create also needs to be created in the Molecule scenarios via `additional_sql_queries` (see `molecule/postgres/molecule.yml`).
 - The [supported Redis and Valkey versions](https://docs.gitlab.com/install/requirements/#redis-or-valkey): the version of ansible-role-valkey in `molecule/postgres-valkey/requirements.yml`.
 

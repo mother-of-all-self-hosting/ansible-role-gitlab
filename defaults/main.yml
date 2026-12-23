@@ -320,10 +320,14 @@ gitlab_database_name: gitlab
 #
 # Controls `postgresql['version']`, which selects the bundled `pg_dump` and `psql` clients `gitlab-backup` uses.
 # `pg_dump` cannot dump a server of a newer major version, so this needs to match the server.
-# If left empty, the image's default version is used (17 for GitLab 19).
-# The default matches the Postgres version that ansible-role-postgres installs.
+# If left empty, or if the image does not bundle that version, the image's default version is used.
 # See: https://docs.gitlab.com/omnibus/settings/database/#upgrade-a-non-packaged-postgresql-database
 gitlab_database_postgres_version: 18
+
+# The major versions of an external Postgres server which GitLab supports, and whose clients the container image bundles.
+# The role does not use this itself. It lets a playbook keep its Postgres server on a version GitLab can use and back up.
+# See: https://docs.gitlab.com/install/requirements/#postgresql
+gitlab_supported_postgres_versions: [17, 18]
 
 # Specify SSL mode for Postgres database server
 # By default, we expect a local container (without SSL), so attempting SSL connections is not necessary.
