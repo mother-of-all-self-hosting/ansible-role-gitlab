@@ -5,7 +5,7 @@
     "Minor and major releases need a human review - see docs/updating-gitlab.md."
   ],
   "extends": [
-    "github>mother-of-all-self-hosting/renovate-config#v1.1.0",
+    "github>mother-of-all-self-hosting/renovate-config#v1.3.0",
     "github>mother-of-all-self-hosting/renovate-config//patch-automerge#v1.1.0"
   ],
   "packageRules": [
